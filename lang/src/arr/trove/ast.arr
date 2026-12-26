@@ -1429,9 +1429,9 @@ data Member:
       name-part = PP.str(self.name)
       ann-part =
         if is-a-blank(self.ann): name-part
-        else: name-part + str-coloncolon + self.ann.tosource()
+        else: name-part + PP.str(" :: ") + self.ann.tosource()
         end
-      PP.nest(INDENT, str-mutable + ann-part + str-colonspace + self.value.tosource())
+      PP.nest(INDENT, PP.str("ref ") + ann-part + str-colonspace + self.value.tosource())
     end,
   | s-event-field(l :: Loc, name :: String, args :: List<Expr>, value :: Expr) with:
     method label(self): "s-event-field" end,

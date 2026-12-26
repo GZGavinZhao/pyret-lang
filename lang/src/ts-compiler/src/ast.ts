@@ -2437,8 +2437,8 @@ export class SMutableField extends MemberBase {
     const namePart = PP.str(this.name);
     const annPart =
       isABlank(this.ann) ? namePart
-      : namePart.append(strColoncolon).append(this.ann.tosource());
-    return PP.nest(INDENT, strMutable.append(annPart).append(strColonspace).append(this.value.tosource()));
+      : namePart.append(PP.str(' :: ')).append(this.ann.tosource());
+    return PP.nest(INDENT, PP.str('ref ').append(annPart).append(strColonspace).append(this.value.tosource()));
   }
 }
 
